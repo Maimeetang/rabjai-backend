@@ -55,6 +55,11 @@ export class TransactionController {
     );
   }
 
+  @Get(':id')
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.transactionService.findOne(id, { category: true });
+  }
+
   @Delete(':id')
   delete(
     @Param('id', ParseIntPipe) id: number,
