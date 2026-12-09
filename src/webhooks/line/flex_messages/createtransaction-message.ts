@@ -132,7 +132,7 @@ export function createTransactionFlexMessage(
                     action: {
                       type: 'uri',
                       label: 'link',
-                      uri: `${liffUrl}/liff/1/transactions/${transaction.id}/edit`,
+                      uri: `${liffUrl}/1/transactions/${transaction.id}/edit`,
                     },
                     contents: [
                       {
@@ -278,7 +278,7 @@ export function createTransactionFlexMessage(
             action: {
               type: 'uri',
               label: 'ดูรายการทั้งหมด',
-              uri: `${liffUrl}/liff/${accountId}/transactions`,
+              uri: `${liffUrl}/${accountId}/transactions`,
             },
           },
         ],
