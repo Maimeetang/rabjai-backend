@@ -8,7 +8,9 @@ import { CategoryType } from '../../../common/enums/category-type.enum.js';
 dayjs.extend(buddhistEra);
 
 export function createTransactionFlexMessage(
+  accountId: number,
   transactions: TransactionFlexItem[],
+  liffUrl: string,
 ): messagingApi.FlexMessage {
   const groups = new Map<string, TransactionFlexItem[]>();
 
@@ -127,6 +129,11 @@ export function createTransactionFlexMessage(
                     height: '32px',
                     justifyContent: 'center',
                     alignItems: 'center',
+                    action: {
+                      type: 'uri',
+                      label: 'link',
+                      uri: `${liffUrl}/liff/1/transactions/${transaction.id}/edit`,
+                    },
                     contents: [
                       {
                         type: 'text',
@@ -247,7 +254,7 @@ export function createTransactionFlexMessage(
             margin: 'md',
             color: '#333333',
           },
-          budgetPlaceholder,
+          // budgetPlaceholder,
           {
             type: 'text',
             text: 'กด ✏️ เพื่อแก้ไขรายการได้',
@@ -255,6 +262,24 @@ export function createTransactionFlexMessage(
             color: '#555555',
             align: 'start',
             margin: 'xl',
+          },
+        ],
+      },
+      footer: {
+        type: 'box',
+        layout: 'vertical',
+        paddingAll: '20px',
+        spacing: 'sm',
+        contents: [
+          {
+            type: 'button',
+            style: 'primary',
+            color: '#176B57',
+            action: {
+              type: 'uri',
+              label: 'ดูรายการทั้งหมด',
+              uri: `${liffUrl}/liff/${accountId}/transactions`,
+            },
           },
         ],
       },

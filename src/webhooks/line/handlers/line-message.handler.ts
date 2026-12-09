@@ -27,6 +27,8 @@ export class LineMessageHandler {
       'LINE_CHANNEL_ACCESS_TOKEN',
     );
 
+    const liffUrl = this.configService.getOrThrow<string>('LIFF_URL');
+
     const client = LineBotClient.fromChannelAccessToken({
       channelAccessToken,
     });
@@ -148,7 +150,9 @@ export class LineMessageHandler {
 
           await client.replyMessage({
             replyToken,
-            messages: [createTransactionFlexMessage(transactions)],
+            messages: [
+              createTransactionFlexMessage(account.id, transactions, liffUrl),
+            ],
           });
         } catch (error) {
           this.logger.error(
